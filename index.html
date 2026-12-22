@@ -16,6 +16,7 @@ h1{font-size:clamp(40px,5.6vw,52px);font-weight:800}h2{font-size:clamp(34px,5vw,
 p{margin:0;max-width:66ch}a{color:var(--blue);text-underline-offset:3px}
 a:focus-visible,button:focus-visible,.rack:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 nav{display:flex;flex-wrap:wrap;gap:4px 24px;padding:10px max(5vw,16px)}nav a{color:var(--ink);text-decoration:none;font-weight:600;min-height:44px;display:flex;align-items:center}nav a:hover{text-decoration:underline}
+.lang{display:flex;align-items:center;margin-left:auto}.lang button{min-width:44px;min-height:44px;padding:0;background:none;border:0;color:var(--ink);font:600 16px Archivo,Arial,sans-serif;cursor:pointer}.lang button span{display:block;padding:5px 0;border:2px solid var(--ink)}.lang button+button span{border-left:0}.lang [aria-pressed=true] span{background:var(--ink);color:var(--bg)}
 .hero{padding-top:12px;border-bottom:14px solid var(--or)}
 .hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
 .lead{font-size:20px;line-height:1.45;margin-top:18px}
@@ -43,12 +44,12 @@ figure{margin:0}#plan{display:block;width:100%;height:auto;background:var(--floo
 .steps{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.steps li{background:#173801;padding:16px 18px;border-top:6px solid #aad576;line-height:1.4}
 @media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.scan .top{grid-template-columns:minmax(0,1fr)}}@media(max-width:420px){.steps{grid-template-columns:minmax(0,1fr)}}
 .stack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 36px;margin-top:32px}.stack ul{list-style:none;padding:0;margin:12px 0 0}.stack li{padding:7px 0;border-top:1px solid var(--line)}
-footer{background:var(--or);color:#1b1208}footer .in{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}footer .btn{background:#1b1208}
+footer{background:var(--or);color:#1b1208}footer .in{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}footer .btn{background:#1b1208}.links{display:flex;flex-wrap:wrap;gap:12px}
 @media(max-width:900px){.stack{grid-template-columns:repeat(2,minmax(0,1fr))}.top,.pochi .top{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:680px){.hero .in,.work{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.stack{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
-<nav aria-label="Secciones"><a href="#gridhub">GridHub</a><a href="#assists">Assists</a><a href="#agilescan">AgileScan</a><a href="#pochocleando">Pochocleando</a><a href="#tecnologias">Tecnologías</a><a href="#contacto">Contacto</a></nav>
+<nav aria-label="Secciones"><a href="#gridhub">GridHub</a><a href="#assists">Assists</a><a href="#agilescan">AgileScan</a><a href="#pochocleando">Pochocleando</a><a href="#tecnologias">Tecnologías</a><a href="#contacto">Contacto</a><div class="lang" role="group" aria-label="Idioma"><button type="button" data-lang="es" lang="es" aria-label="Español" aria-pressed="true"><span>ES</span></button><button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false"><span>EN</span></button></div></nav>
 <header class="band hero"><div class="in">
 <div><h1>Juan Pablo Schettini</h1>
 <p class="lead">Desarrollador full stack. Trabajo en GridHub, un sistema de gestión de depósitos, y creé AgileScan, un lector de facturas con IA. Antes trabajé en la web de Assists.</p>
@@ -110,9 +111,127 @@ footer{background:var(--or);color:#1b1208}footer .in{display:flex;flex-wrap:wrap
 <div><h3>Pruebas y despliegue</h3><ul><li>Playwright y pytest</li><li>GitHub Actions</li><li>Google Cloud Run, Vercel y AWS</li></ul></div>
 </div></div></section>
 </main>
-<footer class="band" id="contacto"><div class="in"><h2>Hablemos</h2><a class="btn" href="https://github.com/Juamp1Sch">github.com/Juamp1Sch</a></div></footer>
+<footer class="band" id="contacto"><div class="in"><h2>Hablemos</h2><div class="links"><a class="btn" href="mailto:juanpablo.schettini2@gmail.com">juanpablo.schettini2@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/juanpabloschettini/">linkedin.com/in/juanpabloschettini</a><a class="btn" href="https://github.com/Juamp1Sch">github.com/Juamp1Sch</a></div></div></footer>
 <script>
 {
+const EN={
+"Secciones": "Sections",
+"Tecnologías": "Technologies",
+"Contacto": "Contact",
+"Idioma": "Language",
+"Desarrollador full stack. Trabajo en GridHub, un sistema de gestión de depósitos, y creé AgileScan, un lector de facturas con IA. Antes trabajé en la web de Assists.": "Full stack developer. I work on GridHub, a warehouse management system, and I created AgileScan, an AI invoice reader. Before that, I worked on the Assists website.",
+"Ver proyectos": "View projects",
+"Otro pedido": "New order",
+"Plano de un depósito con doce racks. Elegí racks para armar un pedido.": "Floor plan of a warehouse with twelve racks. Choose racks to build an order.",
+"Tocá un rack para sumarlo o sacarlo del pedido. Es una recreación, hecha para esta página, del recorrido que programé en GridHub: búsqueda A* por los pasillos, siempre hacia el rack más cercano.": "Select a rack to add it to the order or remove it. This is a recreation, made for this page, of the routing I programmed in GridHub: A* search through the aisles, always heading to the nearest rack.",
+"Mesa de trabajo": "Packing table",
+"parada": "stop",
+"paradas": "stops",
+"pasos": "steps",
+"Elegí un rack para empezar": "Choose a rack to start",
+"Sistema web para que una empresa controle el stock y la operación de sus depósitos: ubicaciones, lotes, compras, recepción, picking y despacho. Cada cliente ve solo sus datos, y los operarios pueden preparar pedidos sin conexión.": "A web system for companies to manage stock and operations in their warehouses: locations, lots, purchasing, receiving, picking and dispatch. Each client sees only its own data, and warehouse staff can pick orders offline.",
+"Período": "Period",
+"Equipo": "Team",
+"Sitio": "Website",
+"Código": "Code",
+"Marzo de 2026 a hoy": "March 2026 to present",
+"Desarrollo en equipo, con revisión por pull request": "Team development, with pull request reviews",
+"Repositorio privado": "Private repository",
+"pull requests míos integrados, de 596 en todo el proyecto": "of my pull requests merged, out of 596 in the whole project",
+"de ellos para llevar la interfaz a Tailwind y shadcn/ui, por etapas": "of them to move the interface to Tailwind and shadcn/ui, in stages",
+"Lo que hice en GridHub": "What I did on GridHub",
+"Recorridos de picking": "Picking routes",
+"Ordené las tareas del operario según el plano real del depósito, saliendo desde su mesa de trabajo. Después sumé otros criterios: producto más vendido, volumen y peso.": "I ordered each picker's tasks using the warehouse's real floor plan, starting from their packing table. Later I added other criteria: best-selling product, volume and weight.",
+"Mapa del depósito": "Warehouse map",
+"Hice la primera sección de mapa y luego su rediseño como plano técnico, con zoom, capa de ocupación y un editor para dibujar racks, pasillos y mesas arrastrando.": "I built the first map section and later redesigned it as a technical floor plan, with zoom, an occupancy layer and an editor for drawing racks, aisles and tables by dragging.",
+"Asistente y agentes de IA": "AI assistant and agents",
+"Armé una capa común para Anthropic, OpenAI, Gemini y Grok, un chat que puede operar el sistema y un servidor MCP. Las escrituras sensibles esperan la aprobación de una persona, y los datos personales se enmascaran antes de salir.": "I built a shared layer for Anthropic, OpenAI, Gemini and Grok, a chat that can operate the system, and an MCP server. Sensitive writes wait for a person's approval, and personal data is masked before it leaves the system.",
+"Conector de Mercado Libre": "Mercado Libre connector",
+"Cada empresa conecta su cuenta. Las ventas pagadas entran como pedidos al depósito elegido y el stock disponible se publica de vuelta.": "Each company connects its account on Mercado Libre, the Latin American marketplace. Paid sales come in as orders for the chosen warehouse, and available stock is published back.",
+"Migración de la interfaz": "Interface migration",
+"Antes de tocar los estilos preparé pruebas que comparan capturas de 28 pantallas, en escritorio y celular, en claro y oscuro. Con esa red reemplacé el CSS heredado pantalla por pantalla.": "Before touching the styles, I set up tests that compare screenshots of 28 screens, on desktop and mobile, in light and dark mode. With that safety net, I replaced the legacy CSS screen by screen.",
+"Producción y administración": "Production and administration",
+"Preparé el despliegue a producción en Google Cloud Run con GitHub Actions. También hice el panel de plataforma con doble factor y la bitácora de cambios de cada cliente.": "I set up production deployment to Google Cloud Run with GitHub Actions. I also built the platform admin panel with two-factor login and the change log for each client.",
+"Sitio para buscar y comparar residencias para adultos mayores, sobre todo en Estados Unidos. Trabajé en su desarrollo dentro de un equipo.": "A website for finding and comparing senior living communities, mainly in the United States. I worked on its development as part of a team.",
+"Septiembre de 2025 a diciembre de 2026": "September 2025 to December 2026",
+"Comparar residencias": "Compare communities",
+"Residencia": "Community",
+"Camas": "Beds",
+"Inspección": "Inspection",
+"Residencia Norte": "North Community",
+"Residencia Centro": "Central Community",
+"Residencia Sur": "South Community",
+"Esquema con datos de ejemplo, hecho para esta página.": "Mockup with sample data, made for this page.",
+"Lo que hice en Assists": "What I did on Assists",
+"Tablas comparativas": "Comparison tables",
+"Trabajé en las tablas que comparan residencias por camas, precio e inspecciones: orden por columna, ayudas en contexto, encabezado fijo y versión para celular.": "I worked on the tables that compare communities by beds, price and inspections: column sorting, contextual help, a sticky header and a mobile version.",
+"Perfil de cada residencia": "Community profiles",
+"Rediseñé secciones como inspecciones, servicios, reseñas, personal y contacto, en escritorio y celular.": "I redesigned sections such as inspections, services, reviews, staff and contact, on desktop and mobile.",
+"Rediseño de páginas": "Page redesigns",
+"Llevé adelante los rediseños del buscador, la guía de costos, los artículos del blog, servicios, contacto y empleos.": "I carried out the redesigns of the search page, cost guide, blog articles, services, contact and careers pages.",
+"SEO y rendimiento": "SEO and performance",
+"Datos estructurados, títulos, migas de pan y mapa del sitio, también para las páginas de otros países, además de mejoras de velocidad de carga.": "Structured data, titles, breadcrumbs and sitemap, including the pages for other countries, plus loading speed improvements.",
+"Herramientas para el equipo": "Tools for the team",
+"Pantallas en el panel de WordPress para encontrar datos inconsistentes, gestionar residencias cerradas y analizar planos.": "Screens in the WordPress admin for finding inconsistent data, managing closed communities and analyzing floor plans.",
+"Preguntas frecuentes": "Frequently asked questions",
+"Participé en el generador que arma las preguntas y respuestas de cada perfil a partir de sus datos.": "I contributed to the generator that builds each profile's questions and answers from its data.",
+"Aplicación web que lee facturas y remitos argentinos, en PDF o foto, y deja los datos listos para la carga contable. La desarrollé yo, de la base de datos a la interfaz.": "A web app that reads Argentine invoices and delivery notes, as PDFs or photos, and gets the data ready for accounting entry. I developed it myself, from the database to the interface.",
+"Desde mayo de 2026": "Since May 2026",
+"Proyecto individual": "Solo project",
+"Distribuidora de ejemplo": "Sample Distributor",
+"CUIT": "CUIT (tax ID)",
+"Neto": "Net",
+"IVA 21 %": "VAT 21%",
+"$ 100.000": "$ 100,000",
+"$ 21.000": "$ 21,000",
+"$ 121.000": "$ 121,000",
+"Factura de ejemplo. En verde, algunos de los datos que se extraen.": "Sample invoice. Some of the extracted data is shown in green.",
+"Cómo se lee una factura": "How an invoice is read",
+"Se decodifica el QR de ARCA y se aplica OCR a las fotos.": "The QR code from ARCA, Argentina's tax agency, is decoded, and OCR is applied to photos.",
+"Un modelo de OpenAI extrae los datos de la imagen y el texto.": "An OpenAI model extracts the data from the image and text.",
+"El código valida CUIT, sumas, CAE y fecha. Si algo falla, pide otra lectura.": "Code validates the tax ID, totals, authorization code (CAE) and date. If something fails, it requests another reading.",
+"Lo que no se pudo verificar queda marcado para revisar.": "Anything that couldn't be verified is flagged for review.",
+"Qué construí en AgileScan": "What I built in AgileScan",
+"Carga y revisión": "Upload and review",
+"Lotes de hasta diez archivos con vista previa, facturas de varias hojas, edición de los datos leídos e historial con filtros y descarga en CSV o Excel.": "Batches of up to ten files with preview, multi-page invoices, editing of the extracted data, and a history with filters and CSV or Excel download.",
+"Datos contables": "Accounting data",
+"Importa el maestro de proveedores y el plan de cuentas del usuario, asocia cada factura y puede enviar el resultado a un sistema externo por API.": "It imports the user's supplier list and chart of accounts, matches each invoice, and can send the result to an external system through an API.",
+"Cuentas y seguridad": "Accounts and security",
+"Registro con aprobación, recuperación de contraseña, límite de intentos y datos separados por usuario.": "Sign-up with approval, password recovery, attempt limits and separate data for each user.",
+"Publicación": "Deployment",
+"Despliegue en Vercel con migraciones automáticas y pruebas en cada pull request. También rediseñé la página de inicio, con video de presentación.": "Deployment on Vercel with automatic migrations and tests on every pull request. I also redesigned the home page, with an introduction video.",
+"Web para buscar películas y series, guardar favoritos, escribir reseñas y ver en qué plataforma está cada título. Usa los datos de TMDB.": "A website for finding movies and series, saving favorites, writing reviews and seeing where each title is streaming. It uses TMDB data.",
+"Mayo a noviembre de 2025": "May to November 2025",
+"Cuatro estudiantes de IFTS 11, para las materias de Frontend, Backend y Desarrollo en la nube": "Four students at IFTS 11, a technical college in Buenos Aires, for the Frontend, Backend and Cloud Development courses",
+"Repositorio del equipo en GitHub": "Team repository on GitHub",
+"Logo de Pochocleando: un balde de pochoclos violeta que sonríe": "Pochocleando logo: a smiling purple popcorn bucket",
+"Lo que hice en Pochocleando": "What I did on Pochocleando",
+"Recomendados en el perfil": "Profile recommendations",
+"Toma los géneros que más se repiten entre los favoritos, busca títulos afines y evita repetir los que ya mostró en los últimos diez minutos.": "It takes the most frequent genres among the user's favorites, looks for similar titles and avoids repeating any shown in the last ten minutes.",
+"Recuperar la contraseña": "Password recovery",
+"El flujo completo: pantalla en Angular, enlace por correo con un token que vence y guardado de la nueva clave con bcrypt.": "The complete flow: an Angular screen, an email link with an expiring token, and storage of the new password with bcrypt.",
+"Diseño de las pantallas": "Screen design",
+"Estilos de películas, series, detalle, inicio de sesión, registro, buscador y encabezado, con ajustes posteriores a partir del informe de Lighthouse.": "Styles for the movies, series, detail, login, sign-up, search and header screens, with later adjustments based on the Lighthouse report.",
+"Primera versión del chat": "First version of the chat",
+"La interfaz inicial de Pochi, el asistente para elegir qué ver. El equipo la conectó después con Gemini.": "The initial interface for Pochi, the assistant that helps you choose what to watch. The team later connected it to Gemini.",
+"Tecnologías que usé en estos proyectos": "Technologies I used in these projects",
+"React, Next.js y TypeScript": "React, Next.js and TypeScript",
+"Tailwind CSS y shadcn/ui": "Tailwind CSS and shadcn/ui",
+"JavaScript y Sass": "JavaScript and Sass",
+"Python y FastAPI": "Python and FastAPI",
+"PHP y WordPress": "PHP and WordPress",
+"Node.js y Express": "Node.js and Express",
+"OpenAI, otros modelos de IA y MCP": "OpenAI, other AI models and MCP",
+"Datos": "Data",
+"PostgreSQL y MySQL": "PostgreSQL and MySQL",
+"Prisma, SQLModel y Alembic": "Prisma, SQLModel and Alembic",
+"MongoDB y Mongoose": "MongoDB and Mongoose",
+"Pruebas y despliegue": "Testing and deployment",
+"Playwright y pytest": "Playwright and pytest",
+"Google Cloud Run, Vercel y AWS": "Google Cloud Run, Vercel and AWS",
+"Hablemos": "Let's talk"
+};
+let lang='es';const t=s=>lang==='en'&&EN[s]||s;
 const C=40,W=18,H=12,NS='http://www.w3.org/2000/svg',svg=document.getElementById('plan'),out=document.getElementById('out');
 const racks=[1,6].flatMap((r,f)=>[0,1,2,3,4,5].map(i=>({id:'AB'[f]+(i+1),c:1+i*3,r,h:4})));
 const start=[11,8],wall=new Set();
@@ -152,15 +271,26 @@ function draw(focus){
   const X=p=>p[1]*C+C/2,Y=p=>p[0]*C+C/2;
   el('rect',{x:start[1]*C-50,y:start[0]*C+4,width:140,height:32,rx:3,fill:'var(--ink)'});
   if(pts.length>1)el('polyline',{points:pts.map(p=>X(p)+','+Y(p)).join(' '),fill:'none',stroke:'var(--or)','stroke-width':6,'stroke-linejoin':'round','stroke-linecap':'round'});
-  el('text',{x:X(start),y:Y(start)+6,'text-anchor':'middle',style:'font:700 15px Archivo,Arial;fill:var(--bg);paint-order:stroke;stroke:var(--ink);stroke-width:5px'},'Mesa de trabajo');
+  el('text',{x:X(start),y:Y(start)+6,'text-anchor':'middle',style:'font:700 15px Archivo,Arial;fill:var(--bg);paint-order:stroke;stroke:var(--ink);stroke-width:5px'},t('Mesa de trabajo'));
   const seen={};stops.forEach((s,i)=>{const k=s.pos+'',n=seen[k]=(seen[k]||0)+1,x=X(s.pos)+(n-1)*26,y=Y(s.pos);
     el('circle',{cx:x,cy:y,r:14,fill:'var(--ink)'});el('text',{x,y:y+5,'text-anchor':'middle',style:'font:700 15px Archivo,Arial;fill:var(--bg)'},i+1)});
-  const n=stops.length;out.textContent=n?`${n} ${n>1?'paradas':'parada'}, ${pts.length-1} pasos`:'Elegí un rack para empezar';
+  const n=stops.length;out.textContent=n?`${n} ${t(n>1?'paradas':'parada')}, ${pts.length-1} ${t('pasos')}`:t('Elegí un rack para empezar');
   if(focus)svg.querySelector(`[data-id=${focus}]`).focus()}
 const flip=id=>{sel.has(id)?sel.delete(id):sel.add(id);draw(id)};
 svg.addEventListener('click',e=>{const g=e.target.closest('.rack');if(g)flip(g.dataset.id)});
 svg.addEventListener('keydown',e=>{const g=e.target.closest('.rack');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();flip(g.dataset.id)}});
 document.getElementById('otro').addEventListener('click',()=>{const a=racks.map(k=>k.id).sort(()=>Math.random()-.5);sel=new Set(a.slice(0,3+Math.floor(Math.random()*3)));draw()});
-draw();
+// El HTML está en español; al pasar a inglés cada texto se busca en EN.
+const parts=[],walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+while(walk.nextNode()){const n=walk.currentNode,s=n.data.trim();if(s&&!n.parentElement.closest('script,#plan,#out'))parts.push([s,v=>n.data=v])}
+document.querySelectorAll('nav,[aria-label]:not(button),img[alt]').forEach(e=>{const a=e.alt!=null?'alt':'aria-label';parts.push([e.getAttribute(a),v=>e.setAttribute(a,v)])});
+const langs=document.querySelectorAll('[data-lang]');
+function setLang(l){lang=l;document.documentElement.lang=l;parts.forEach(([s,put])=>put(t(s)));langs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));draw()}
+langs.forEach(b=>b.addEventListener('click',()=>{setLang(b.dataset.lang);
+  try{localStorage.setItem('lang',lang)}catch{}
+  try{const u=new URL(location);u.searchParams.set('lang',lang);history.replaceState(null,'',u)}catch{}}));
+let first=new URLSearchParams(location.search).get('lang');
+if(!first)try{first=localStorage.getItem('lang')}catch{}
+setLang(first==='en'?'en':'es');
 }
 </script></body></html>
